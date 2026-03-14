@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library | WaveBoard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 280px;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .download-btn {
+            margin-top: 10px;
+            display: inline-block;
+            padding: 8px 15px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .download-btn:hover {
+            background: #1e40af;
+        }
+
+        .reset-container {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .reset-btn {
+            padding: 12px 25px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📚 Your Saved Boards</h2>
+<hr>
+
+<div class="gallery">
+    {% for image in images %}
+        <div class="card">
+            <img src="{{ url_for('static', filename='library/' + image) }}" alt="Saved Board">
+            <a class="download-btn" 
+               href="{{ url_for('static', filename='library/' + image) }}" 
+               download="{{ image }}">
+                Download
+            </a>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="reset-container">
+    <button class="reset-btn" onclick="resetLibrary()">Reset Library</button>
+</div>
+
+<script>
+function resetLibrary() {
+    if (confirm("Are you sure you want to delete all saved images?")) {
+        fetch('/reset_library', { method: 'POST' })
+        .then(response => response.json())
+        .then(data => {
+            alert(data.message);
+            location.reload();
+        })
+        .catch(error => console.error('Error:', error));
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | WaveBoard</title>
+<style>
+
+        html, body {
+            /* margin: 0%;
+            padding: 0%; */
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .bg-shape{
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+            z-index: -1;
+        }
+
+        .shape-top{
+            background: #2563eb;   
+            top: 8%;
+            left: -120px;
+        }
+
+        .shape-bottom{
+            background: #f43f5e;  
+            bottom: 15%;
+            right: -120px;
+        }
+
+        body{
+            background: linear-gradient(
+            to top,
+            #ffffff,
+            lightyellow
+            );
+            /* position: relative; */
+        }
+        .logo-text{
+            font-family: Georgia, 'Times New Roman', Times, serif; 
+            background-color: #2563eb;
+            /* color: rgb(35, 109, 184);  */
+            color: white;
+            font-weight: 1000; 
+            padding: 3px;
+            margin-top: 5%; 
+            text-shadow: 0px 18px 10px gray;
+            border-radius: 6px;
+        }
+
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 1px solid #939090;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-icon {
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .hero {
+        text-align: center;
+        margin-top: 80px;
+        position: relative;
+        z-index: 1;
+        }
+
+        .hero h1 {
+        font-size: 42px;
+        margin-bottom: 10px;
+        }
+
+        .hero p {
+        font-size: 18px;
+        color: #555;
+        width: 60%;
+        margin: auto;
+        margin-bottom: 40px;
+        }
+
+        .main-btn {
+        padding: 14px 40px;
+        font-size: 18px;
+        border-radius: 80px;
+        border: none;
+        background: linear-gradient(to right, #2563eb, #1e40af);
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+        transition: transform 0.2s;
+        }
+
+        .main-btn:hover {
+        transform: scale(1.05);
+        }
+
+        .features{
+            width: 80%;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px auto;
+            margin-top: 80px;
+            padding: 50px;
+            border-radius: 30px;
+
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(14px);
+
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+
+        .features .card{
+            transition: all 0.3s ease;
+        }
+
+        .card {
+        padding: 25px;
+        width: 300px;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 6px 8px 2px rgba(0,0,0,0.15);
+        /* background-color: lavenderblush; */
+        background-color: rgb(252, 225, 229);
+        }
+
+        .card:hover{
+        background-color: rgb(251, 230, 193);
+        box-shadow: 0 25px 40px rgba(0,0,0,0.25);
+        transform: translateY(-8px) scale(1.02);
+    }
+    
+        .footer {
+        text-align: center;
+        padding: 20px;
+        margin-top: 100px;
+        background: #e7e3e3;
+        color: #443f3f;
+        }
+
+        .menu-wrapper {
+            position: relative;
+        }
+
+        .menu-dropdown {
+            position: absolute;
+            right: 0;
+            top: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 180px;
+            display: none;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+        }
+
+        .menu-dropdown a {
+            display: block;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: #333;
+            font-family: Arial;
+        }
+
+        .menu-dropdown a:hover {
+            background: #f2f2f2;
+        }
+
+        .developers {
+            width: 80%;
+            margin: 100px auto;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            transition: 0.3s ease;
+        }
+
+        .dev-card {
+            background: white;
+            width: 260px;
+            height: 230px;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .dev-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .dev-card h3 {
+            margin: 10px 0 5px;
+        }
+
+        .dev-card p {
+            color: gray;
+            font-size: 14px;
+        }
+
+        /* Hover Uplift Effect */
+        .dev-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 35px 60px rgba(0,0,0,0.25);
+        }
+
+        /* Blur other cards when one is hovered */
+        .developers:hover .dev-card {
+            filter: blur(3px);
+            transform: scale(0.95);
+        }
+
+        .developers .dev-card:hover {
+            filter: blur(0);
+            transform: translateY(-15px) scale(1.05);
+            width: 100%;
+            box-shadow: 0px 20px 27px rgb(249, 237, 128);
+        }
+
+
+</style>
+</head>
+
+<body>
+    <div class="bg-shape shape-top"></div>
+    <div class="bg-shape shape-bottom"></div>
+
+    <header class="navbar">
+            <div class="brand">
+                <img src="{{ url_for('static', filename='Logo.png') }}" width="60">
+                <span class="logo-text">WAVE BOARD</span>
+            </div>
+            
+        <div class="menu-wrapper">
+                <div class="menu-icon" onclick="toggleMenu()"
+                    style="font-family: 'Trebuchet MS'; font-size: 21px; color: brown;">
+                    Menu ☰
+                </div>
+
+            <div class="menu-dropdown" id="menuDropdown">
+                <a href="{{ url_for('library') }}">Library</a>
+                <!-- <a href="about.html">About</a> -->
+                <a href="{{ url_for('about') }}">About</a>
+            </div>
+        </div>
+    </header>
+
+    <script>
+            function toggleMenu() {
+                const menu = document.getElementById("menuDropdown");
+                menu.style.display = menu.style.display === "block" ? "none" : "block";
+            }
+
+            /* Close menu when clicking outside */
+            document.addEventListener("click", function (e) {
+                const menu = document.getElementById("menuDropdown");
+                const icon = document.querySelector(".menu-icon");
+
+                if (!icon.contains(e.target) && !menu.contains(e.target)) {
+                    menu.style.display = "none";
+                }
+            });
+    </script>
+
+        
+    <section class="hero">
+        <h1 style="color: red;">💡Think 📝Write 🧽Erase</h1>
+        <hr width="75%" >
+                <p style="color: black; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                    Wave Write is an interactive magic board that allows you to write,
+                    erase, and interact seamlessly using intelligent gestures.....!!
+                </p>
+
+        <button class="main-btn" onclick="startPythonCode()" 
+            style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+            START WRITING
+        </button>
+    </section>
+
+    <script>
+    function startPythonCode() {
+        fetch('/start', { method: 'POST' })
+        .then(response => response.json())
+        .then(data => alert(data.message))
+        .catch(error => console.error('Error:', error));
+    }
+    </script>
+
+    <section class="features">
+        <div class="card" style="color: purple;">✍ Real-time Writing </div>
+        <div class="card" >🧽 Easy Erasing</div>
+        <div class="card" style="color: rgb(215, 57, 0);">⚡ Fast & Interactive</div>
+    </section>
+
+    <section class="developers">
+    
+            <div class="dev-card">
+                <img src="{{ url_for('static', filename='dev1.jpg') }}">
+                <h3>Yash Gokul Ahire</h3>
+                <p>BSC Computer Science-TY</p>
+            </div>
+
+            <div class="dev-card">
+                <img src="{{ url_for('static', filename='dev2.jpg') }}">
+                <h3>Aditya Sanjay Mahajan</h3>
+                <p>BSC Computer Science-TY</p>
+            </div>
+
+            <div class="dev-card">
+                <img src="{{ url_for('static', filename='dev3.jpg') }}">
+                <h3>Chetan Nandkishor Savkar</h3>
+                <p>BSC Computer Science-TY</p>
+            </div>
+
+    </section>
+
+    <footer class="footer" >
+        <u><p style="color: black;"><strong> Contact us :</strong></p></u>
+        <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Email:<a href="mailto:WaveBoard@gmail.com">WaveBoard.inst@email.com</a></p>
+    </footer>
+
+</body>
+</html>

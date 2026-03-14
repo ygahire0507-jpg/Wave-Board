@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | WaveBoard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #f0f7ff, #fff);
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 60px 20px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 64px;
+            color: #2563eb;
+            margin-bottom: 10px;
+            animation: slideDown 1s ease;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 50px;
+        }
+
+        .about-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card h2 {
+            color: #1e40af;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .features h3 {
+            color: #dc2626;
+            margin-bottom: 15px;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            background: #f9fafb;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .features li:hover {
+            background: #e0ecff;
+            transform: translateX(-10px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 42px;
+            }
+
+            .about-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>ABOUT</h1>
+        <p class="subtitle">Know more about WaveBoard</p>
+
+        <div class="about-card">
+            <h2>What is WaveBoard?</h2>
+            <p>
+                <strong>WaveBoard</strong> is an interactive e-learning web application designed to make 
+                digital writing simple, smooth, and engaging. It allows users to draw and erase 
+                in real time just like a magic board. Users can store their drawings, download images, 
+                and view them again later. The application also supports inserting shapes, changing colors, 
+                and provides a smooth, realistic writing experience.
+            </p>
+
+            <div class="features">
+                <h3>Key Features</h3>
+                <ul>
+                    <li>✍ Easy and smooth real-time writing</li>
+                    <li>🧽 Quick and effortless erasing</li>
+                    <li>🎨 Change colors and insert shapes easily</li>
+                    <li>📸 Save, download, and view drawings anytime</li>
+                    <li>⚡ User-friendly and responsive framework</li>
+                    <li>📚 Designed mainly for e-learning purposes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
